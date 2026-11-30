@@ -695,8 +695,8 @@ This library contains several modules, see the figure below for an overview (arr
 
 ![Modules](extras/aocmd-modules.drawio.png)
 
-- **aocmd_cint** (`aocmd_cint.cpp` and `aocmd_cint.h`) is the core module 
-  of the library; it implements the command interpreter. 
+- **aocmd_cint** ([`aocmd_cint.cpp`](src/aocmd_cint.cpp) and [`aocmd_cint.h`](src/aocmd_cint.h)) 
+  is the core module of the library; it implements the command interpreter. 
   All other modules implement command handlers.
   The command handlers are registered with the command interpreter.
   When the user enters a command whose name matches one of the registered ones,
@@ -704,22 +704,25 @@ This library contains several modules, see the figure below for an overview (arr
   
   The command interpreter is a recycled library 
   [https://github.com/maarten-pennings/cmd](https://github.com/maarten-pennings/cmd).
-  Version 8.1.0 is used. 
+  Version 8.1.0 was used. 
   The prefix is changed from `cmd` to `aocmd_cint`, and two friend commands (`echo` and `help`) 
   were split off (put in separate files).
   No API documentation has been added for this library.
 
-- **aocmd_echo** (`aocmd_echo.cpp` and `aocmd_echo.h`) is the first friend command of
+- **aocmd_echo** ([`aocmd_echo.cpp`](src/aocmd_echo.cpp) and [`aocmd_echo.h`](src/aocmd_echo.h)) 
+  is the first friend command of
   the command interpreter. Friend, because it _configures_ the command interpreter,
   e.g. enable/disable command echoing.
 
-- **aocmd_help** (`aocmd_help.cpp` and `aocmd_help.h`) is the second friend command of
+- **aocmd_help** ([`aocmd_help.cpp`](src/aocmd_help.cpp) and [`aocmd_help.h`](src/aocmd_help.h)) 
+  is the second friend command of
   the command interpreter. Friend, because it knows which commands are registered 
   with the command interpreter, so it can provide help on them.
 
   Use `help xxx` to get (syntax) help on command `xxx`.
 
-- **aocmd_board** (`aocmd_board.cpp` and `aocmd_board.h`) is a generic command giving some
+- **aocmd_board** ([`aocmd_board.cpp`](src/aocmd_board.cpp) and [`aocmd_board.h`](src/aocmd_board.h)) 
+  is a generic command giving some
   information about the board: which micro controller (revision, features), memory sizes.
   It also allows the user to issue a software reset (`board reboot`); this resets the ESP 
   and restarts the software.
@@ -727,17 +730,20 @@ This library contains several modules, see the figure below for an overview (arr
   Note that `aocmd_board` has intimate knowledge of the ESP32S3, so it is 
   unlikely to run unmodified on other CPUs.
   
-- **aocmd_version** (`aocmd_version.cpp` and `aocmd_version.h`) is a generic command listing
+- **aocmd_version** ([`aocmd_version.cpp`](src/aocmd_version.cpp) and [`aocmd_version.h`](src/aocmd_version.h)) 
+  is a generic command listing
   various versions: of the application, libraries, compiler, and IDE. It has two callbacks,
   one for the application to print is version number, and one generic, for any other
   version info an application might want to print.
 
-- **aocmd_file** (`aocmd_file.cpp` and `aocmd_file.h`) is a generic command that manages
+- **aocmd_file** ([`aocmd_file.cpp`](src/aocmd_file.cpp) and [`aocmd_file.h`](src/aocmd_file.h)) 
+  is a generic command that manages
   one file (`boot.cmd`) stored in a simple persistent file system (EEPROM of ESP, max 2k byte).
   The crux of `boot.cmd` is that it runs on power-on, so it can be used to configure an
   application.
 
-- **aocmd_osp** (`aocmd_osp.cpp` with `aocmd_osp.i`, and `aocmd_osp.h`) is the core command to support the OSP
+- **aocmd_osp** ([`aocmd_osp.cpp`](src/aocmd_osp.cpp) with [`aocmd_osp.i`](src/aocmd_osp.i), and [`aocmd_osp.h`](src/aocmd_osp.h)) 
+  is the core command to support the OSP
   protocol. The `info` sub command is a "help" command giving all (details of all) 
   telegrams, `enum` enumerates the nodes in the OSP chain connected to the MCU, and `resetinit`
   resets and initializes the OSP chain.
@@ -752,9 +758,16 @@ This library contains several modules, see the figure below for an overview (arr
   telegrams by name, provide info on telegrams, and to validate the fields of telegrams, 
   like the payload size.
   
-- **aocmd_said** (`aocmd_said.cpp` and `aocmd_said.h`) command is for specific 
+- **aocmd_said** ([`aocmd_said.cpp`](src/aocmd_said.cpp) and [`aocmd_said.h`](src/aocmd_said.h)) 
+  command is for specific 
   SAID features. For example it supports sub commands to read and write 
   OTP memory and I2C messages.
+
+- **aocmd** ([`aocmd.cpp`](src/aocmd.cpp) and [`aocmd.h`](src/aocmd.h)) is overarching all modules.
+  Each module has its own header file, but the library has an overarching header `aocmd.h`,
+  which includes the module headers. It is suggested that users just include the overarching 
+  header. The `aoosp.cpp` implements a global initialization and registration function.
+
 
 
 ## API
@@ -957,6 +970,11 @@ library is an experimental proof-of-concept.
 
 
 ## Version history _aocmd_
+
+- **2026 November 30, 0.7.1**
+  - `aocmd_version_main()` now prints `(likely IDE2.x its CLI)`.
+  - Updated documentation in the examples.
+  - Links in "Module architecture" section.
 
 - **2026 April 29, 0.7.0**
   - The `osp fields` command now allows as argument `rx` or `tx`; it will show _last_ received/sent telegram.

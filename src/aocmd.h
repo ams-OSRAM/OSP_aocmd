@@ -23,7 +23,7 @@
 
 
 // Identifies lib version
-#define AOCMD_VERSION "0.7.0" 
+#define AOCMD_VERSION "0.7.1" 
 
 
 // Include the (headers of the) modules of this app

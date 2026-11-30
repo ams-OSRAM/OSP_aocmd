@@ -61,7 +61,7 @@ static void aocmd_version_main( int argc, char * argv[] ) {
     aocmd_version_app();  
     if( argv[0][0]!='@' ) Serial.printf( "runtime : Arduino ESP32 " ARDUINO_ESP32_RELEASE "\n" );
     if( argv[0][0]!='@' ) Serial.printf( "compiler: " __VERSION__ "\n" );
-    if( argv[0][0]!='@' ) Serial.printf( "arduino : %d%s\n",ARDUINO, (ARDUINO<10800?" (likely IDE2.x)":"") );
+    if( argv[0][0]!='@' ) Serial.printf( "arduino : %d%s\n",ARDUINO, (ARDUINO<10800?" (likely IDE2.x its CLI)":"") );
     if( argv[0][0]!='@' ) Serial.printf( "compiled: " __DATE__ ", " __TIME__ "\n" );
     if( argv[0][0]!='@' ) Serial.printf( "aolibs  : result %s, spi %s (%s), osp %s (%s), cmd %s (max %d chars, %d args)\n", 
       AORESULT_VERSION, AOSPI_VERSION, aospi_phy_str(aospi_phy_get()), AOOSP_VERSION, 

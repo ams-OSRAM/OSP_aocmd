@@ -1,6 +1,6 @@
 // aocmd_owncmd.ino - add own command to command interpreter
 /*****************************************************************************
- * Copyright 2024 by ams OSRAM AG                                            *
+ * Copyright 2024-2026 by ams OSRAM AG                                       *
  * All rights are reserved.                                                  *
  *                                                                           *
  * IMPORTANT - PLEASE READ CAREFULLY BEFORE COPYING, INSTALLING OR USING     *
@@ -38,7 +38,7 @@ No commands are given to change the LEDs (in the below example).
 
 OUTPUT
 Welcome to aocmd_owncmd.ino
-spi: init
+spi: init(MCU-B)
 osp: init
 cmd: init
 

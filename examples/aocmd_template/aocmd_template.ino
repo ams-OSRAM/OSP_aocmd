@@ -48,7 +48,7 @@ OUTPUT
                     |_|
 Application template - version 2.2
 
-spi: init
+spi: init(MCU-B)
 osp: init
 cmd: init
 
@@ -56,13 +56,13 @@ No 'boot.cmd' file available to execute
 Type 'help' for help
 >> version
 app     : Application template 2.2
-runtime : Arduino ESP32 3_0_3
-compiler: 12.2.0
-arduino : 10607 (likely IDE2.x)
-compiled: Sep  6 2024, 16:38:13
-aolibs  : result 0.4.1 spi 0.5.1 osp 0.4.1 cmd 0.5.2
+runtime : Arduino ESP32 3_3_12
+compiler: 14.2.0
+arduino : 10607 (likely IDE2.x its CLI)
+compiled: Nov 30 2026, 14:26:08
+aolibs  : result 0.7.0, spi 2.1.0 (MCU-B), osp 0.10.0 (log present), cmd 0.7.0 (max 128 chars, 32 args)
 file    : aocmd_template.ino
->> 
+>>
 */
 
 

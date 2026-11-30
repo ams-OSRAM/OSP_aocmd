@@ -1,6 +1,6 @@
 // aocmd_boot.ino - testing boot.cmd, stored persistently on the ESP
 /*****************************************************************************
- * Copyright 2024 by ams OSRAM AG                                            *
+ * Copyright 2024-2026 by ams OSRAM AG                                       *
  * All rights are reserved.                                                  *
  *                                                                           *
  * IMPORTANT - PLEASE READ CAREFULLY BEFORE COPYING, INSTALLING OR USING     *
@@ -40,7 +40,7 @@ No commands are given to change the LEDs (in the below example).
 
 OUTPUT
 Welcome to aocmd_boot.ino
-spi: init
+spi: init(MCU-B)
 osp: init
 cmd: init
 
@@ -56,25 +56,28 @@ message (wait=30000 ms)
 002>> wait 10000
 003>> 
 file: 25 bytes written
->> 
+
 >> board reboot
 
 ... software triggered reboot ...
 
 Welcome to aocmd_boot.ino
-spi: init
+spi: init(MCU-B)
 osp: init
 cmd: init
 
-only power-on runs 'boot.cmd'
+Only power-on-reset runs 'boot.cmd'
 Type 'help' for help
 Try 'wait 5000'
->> 
+>>
+message (wait=30000 ms)
+message (wait=30000 ms)
+message (wait=30000 ms)
 
 ... pressed RST button ...
 
 Welcome to aocmd_boot.ino
-spi: init
+spi: init(MCU-B)
 osp: init
 cmd: init
 
@@ -86,7 +89,7 @@ New wait
 
 Type 'help' for help
 Try 'wait 5000'
->>
+>> 
 message (wait=10000 ms)
 message (wait=10000 ms)
 message (wait=10000 ms)
